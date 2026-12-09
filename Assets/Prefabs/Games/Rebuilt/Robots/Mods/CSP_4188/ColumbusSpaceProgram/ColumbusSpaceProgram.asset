@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: ColumbusSpaceProgram
+  m_EditorClassIdentifier: 
+  teamNumber: 4188
+  teamName: Columbus Space Program
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Columbus Space Program
+    robotPrefab: {fileID: 4538158073834440112, guid: 0cafb56322931a840bcb6b9d32d02ec9,
+      type: 3}
+    mainMenuPrefab: {fileID: 6197136770714226033, guid: e3c0f64d7befead4c9d7d15b0418891d,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 8108326370133036937, guid: def9cf8751c78124997ec00533f97252,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 322322353728896210, guid: 605969de5d9b7164cad95c9799db2db0, type: 3}
+    - {fileID: 5941802282472367799, guid: 2c8729e02a02c6e45b6ef2e7466c11f6, type: 3}
+    - {fileID: 8164702821732967786, guid: b62612f3e783b584f816cc3df1727219, type: 3}
+  alternateRobots: []
