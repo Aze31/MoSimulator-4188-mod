@@ -3,6 +3,7 @@ using Games.Rebuilt.Robots;
 using MoSimLib;
 using RobotFramework.Components;
 using RobotFramework.Controllers.PidSystems;
+using RobotFramework.Enums;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -55,12 +56,45 @@ public class ColumbusSpaceProgram : RebuiltRobotBase
     [SerializeField] private float intakeRPM;
 
     // Runtime state: add target positions, toggles, and the auto-aim controller here.
+    private float targetIntakeAngle;
+    private bool intakeDeployed;
 
     protected override void Init()
     {
         // the purpose of this init step is to initialize the position PID, the velocity PID params, as well as the interpolation maps
         //dont forget about the initial toggle states.
 
+        if (IntakePivotJoint != null)
+        {
+            IntakePivotJoint.SetPid(intakePidConstants);
+        }
+
+        if (ShooterHoodJoint != null)
+        {
+            ShooterHoodJoint.SetPid(hoodPidConstants);
+        }
+
+        if (allianceZoneFlywheelInterpolation != null)
+        {
+            allianceZoneFlywheelInterpolation.Initialize(this);
+        }
+        if (allianceZoneHoodInterpolation != null)
+        {
+            allianceZoneHoodInterpolation.Initialize(this);
+        }
+        if (passZoneFlywheelInterpolation != null)
+        {
+            passZoneFlywheelInterpolation.Initialize(this);
+        }
+        if (passZoneHoodInterpolation != null)
+        {
+            passZoneHoodInterpolation.Initialize(this);
+        }
+
+        targetIntakeAngle = (float)intakeUpPose;
+        intakeDeployed = false;
+        aim = GetComponent<RebuiltAutoAimController>();
+        robotRigidbody = GetComponent<Rigidbody>();
 
         Scheduler.AddSubsystems(Intake, Hopper, Shooter, HandleAutoAim, Climber);
         Scheduler.AddProtectedSystem(UpdateJoints);
@@ -69,7 +103,15 @@ public class ColumbusSpaceProgram : RebuiltRobotBase
 
     private void UpdatePids()
     {
-        // TODO: Update each joint's PID constants for live tuning.
+        if (IntakePivotJoint != null)
+        {
+            IntakePivotJoint.UpdatePid(intakePidConstants);
+        }
+
+        if (ShooterHoodJoint != null)
+        {
+            ShooterHoodJoint.UpdatePid(hoodPidConstants);
+        }
     }
 
     private void Climber()
@@ -79,10 +121,28 @@ public class ColumbusSpaceProgram : RebuiltRobotBase
 
     private void Intake()
     {
-        intakeRollers.SetRpm(intakeRPM);
-        
-        // TODO: Read IntakeAction / StowAction and control deployment and rollers.
-        // Call WobbleIntake() here if the mechanism supports it.
+        if (StowAction.IsPressed())
+        {
+            intakeDeployed = false;
+            targetIntakeAngle = (float)intakeUpPose;
+            intakeRollers?.Stop();
+        }
+        else if (IntakeAction.IsPressed())
+        {
+            intakeDeployed = true;
+            targetIntakeAngle = (float)intakeDownPose;
+            intakeRollers?.SetRpm(intakeRPM);
+        }
+        else if (intakeDeployed)
+        {
+            targetIntakeAngle = (float)intakeDownPose;
+            intakeRollers?.Stop();
+        }
+        else
+        {
+            targetIntakeAngle = (float)intakeUpPose;
+            intakeRollers?.Stop();
+        }
     }
 
     private void Hopper()
@@ -108,8 +168,14 @@ public class ColumbusSpaceProgram : RebuiltRobotBase
             {
                 aim.SetDefaultMap(DefaultMap.Hub);
                 aim.SetCustomTarget(GetTimeOfFlightTarget(aim.GetCurrentTarget()));
-                allianceZoneFlywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
-                allianceZoneHoodInterpolation.SetDefaultMap(DefaultMap.Hub);
+                if (allianceZoneFlywheelInterpolation != null)
+                {
+                    allianceZoneFlywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
+                }
+                if (allianceZoneHoodInterpolation != null)
+                {
+                    allianceZoneHoodInterpolation.SetDefaultMap(DefaultMap.Hub);
+                }
                 ApplyTimeOfFlightToInterpolation(
                     allianceZoneFlywheelInterpolation,
                     allianceZoneHoodInterpolation);
@@ -119,6 +185,11 @@ public class ColumbusSpaceProgram : RebuiltRobotBase
             RebuiltInterpolation flywheelInterpolation,
             RebuiltInterpolation hoodInterpolation)
         {
+            if (flywheelInterpolation == null || hoodInterpolation == null)
+            {
+                return;
+            }
+
             Vector3 compensatedTarget = GetTimeOfFlightTarget(flywheelInterpolation.GetCurrentTarget());
             flywheelInterpolation.SetCustomTarget(compensatedTarget);
             hoodInterpolation.SetCustomTarget(compensatedTarget);
@@ -138,6 +209,7 @@ public class ColumbusSpaceProgram : RebuiltRobotBase
 
     private void Shooter()
     {
+
         // TODO: Gate feeding on shooting inputs and alignment; set flywheel / hood targets.
         // Call SetInterpMap() when selecting the shot's interpolation maps.
 
@@ -150,7 +222,10 @@ public class ColumbusSpaceProgram : RebuiltRobotBase
 
     private void UpdateJoints()
     {
-        // TODO: Apply the target positions chosen by the subsystems to the joints.
+        if (IntakePivotJoint != null)
+        {
+            IntakePivotJoint.SetTargetAngle(targetIntakeAngle).withAxis(JointAxis.X);
+        }
     }
 
     private void WobbleIntake()
