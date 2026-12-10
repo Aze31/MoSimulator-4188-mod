@@ -8,6 +8,17 @@ using UnityEngine;
 public class ColumbusSpaceProgram : RebuiltRobotBase
 {
     // Joints and rollers: add serialized GenericJoint / RollerGroup references here.
+        [Header("Joints")]
+        [SerializeField] private GenericJoint ShooterHoodJoint;
+        [SerializeField] private GenericJoint IntakePivotJoint;
+
+        [Header("Rollers")]
+        [SerializeField] private RollerGroup intakeRollers;
+        [SerializeField] private RollerGroup shooterRollers;
+
+        [Header("R")]
+        [SerializeField] 
+
 
     // PIDs: add serialized PidConstants here.
 
