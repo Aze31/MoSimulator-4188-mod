@@ -23494,14 +23494,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.625
+  radius: 1
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.5
+  maxSquish: 0.95
   coreFriction: 1
   coreBounce: 0
-  rpm: 500
+  rpm: 550
   compressionStiffness: 500
   compressionDamping: 50
   scrubForces: 0
@@ -27073,14 +27073,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.625
+  radius: 1
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.5
+  maxSquish: 0.95
   coreFriction: 1
   coreBounce: 0
-  rpm: 500
+  rpm: 550
   compressionStiffness: 500
   compressionDamping: 50
   scrubForces: 0
@@ -105749,14 +105749,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.625
+  radius: 1
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.5
+  maxSquish: 0.95
   coreFriction: 1
   coreBounce: 0
-  rpm: 500
+  rpm: 550
   compressionStiffness: 500
   compressionDamping: 50
   scrubForces: 0
@@ -126807,14 +126807,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.625
+  radius: 1
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.5
+  maxSquish: 0.95
   coreFriction: 1
   coreBounce: 0
-  rpm: 500
+  rpm: 550
   compressionStiffness: 500
   compressionDamping: 50
   scrubForces: 0
@@ -133236,7 +133236,7 @@ PrefabInstance:
     - target: {fileID: 4254681986852745088, guid: fac5411432a8c96498487f1fffc06c74,
         type: 3}
       propertyPath: m_Mass
-      value: 200
+      value: 2000000
       objectReference: {fileID: 0}
     - target: {fileID: 4254681986852745088, guid: fac5411432a8c96498487f1fffc06c74,
         type: 3}
@@ -133363,7 +133363,8 @@ PrefabInstance:
       propertyPath: motor.config.MaxAcceleration
       value: 4.5
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2851069128628411190, guid: fac5411432a8c96498487f1fffc06c74, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7705159093392549457, guid: fac5411432a8c96498487f1fffc06c74,
@@ -133397,7 +133398,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3907796793276222132, guid: fac5411432a8c96498487f1fffc06c74,
         type: 3}
-      insertIndex: 6
+      insertIndex: 5
       addedObject: {fileID: 1587711499101053640}
     - targetCorrespondingSourceObject: {fileID: 3907796793276222132, guid: fac5411432a8c96498487f1fffc06c74,
         type: 3}
@@ -133512,9 +133513,9 @@ MonoBehaviour:
     Max: 0
     Isaturation: 0
   intakePidConstants:
-    kP: 0
+    kP: 20
     kI: 0
-    kD: 0
+    kD: 2
     Max: 0
     Isaturation: 0
   hoodPidConstants:
@@ -133533,7 +133534,7 @@ MonoBehaviour:
   shooterAnglePose: 0
   intakeDownPose: 0
   intakeUpPose: 0
-  intakeRPM: 350
+  intakeRPM: 600
 --- !u!114 &6702456837934334161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133845,17 +133846,17 @@ PrefabInstance:
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.15
+      value: -0.134
       objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.532
+      value: 0.225
       objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.342
+      value: -0.043
       objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
