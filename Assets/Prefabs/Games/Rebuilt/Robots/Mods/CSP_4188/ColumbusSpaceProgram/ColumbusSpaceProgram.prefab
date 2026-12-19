@@ -23494,15 +23494,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
+  radius: 1.05
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.95
+  maxSquish: 0.75
   coreFriction: 1
   coreBounce: 0
   rpm: 550
-  compressionStiffness: 500
+  compressionStiffness: 250
   compressionDamping: 50
   scrubForces: 0
   motorSlipResponse: 1
@@ -27073,15 +27073,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
+  radius: 1.05
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.95
+  maxSquish: 0.75
   coreFriction: 1
   coreBounce: 0
   rpm: 550
-  compressionStiffness: 500
+  compressionStiffness: 250
   compressionDamping: 50
   scrubForces: 0
   motorSlipResponse: 1
@@ -105749,15 +105749,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
+  radius: 1.05
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.95
+  maxSquish: 0.75
   coreFriction: 1
   coreBounce: 0
   rpm: 550
-  compressionStiffness: 500
+  compressionStiffness: 250
   compressionDamping: 50
   scrubForces: 0
   motorSlipResponse: 1
@@ -126807,15 +126807,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
+  radius: 1.05
   length: 5.5
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.95
+  maxSquish: 0.75
   coreFriction: 1
   coreBounce: 0
   rpm: 550
-  compressionStiffness: 500
+  compressionStiffness: 250
   compressionDamping: 50
   scrubForces: 0
   motorSlipResponse: 1
@@ -133851,12 +133851,12 @@ PrefabInstance:
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.225
+      value: 0.2739
       objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.043
+      value: -0.0617
       objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
